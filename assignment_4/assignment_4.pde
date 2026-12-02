@@ -1,29 +1,19 @@
 // assignment 4
 
-float playerX;
-float playerY;
+Player myPlayer;
+Zombie myZombie;
 
-PImage player0;
-PImage player1;
-PImage Zombie0;
-PImage Zombie1;
 
 void setup(){
   size(400,400);
   
-  playerX = 200;
-  playerY = 340;
-  player0 = loadImage("player0.png");
-  player1 = loadImage("player1.png");
-  Zombie0 = loadImage("Zombie0.png");
-  Zombie1 = loadImage("Zombie1.png");
+  myPlayer = new Player();
+  myZombie = new Zombie();
   
 }
 
 void draw(){
   background(98,84,155);
-  
-  
   
   Building();
   BuildingL();
@@ -36,12 +26,9 @@ void draw(){
   rect(0,280,400,10);
   
   imageMode(CENTER);
-  image(player0,200,340,90,110);
-  //image(player1,205,350,150,140);
-  image(Zombie0,200,50);
-  //image(Zombie1,200,50);
-  
-
+   
+  myPlayer.display();
+  myZombie.display();
  
 }
 
