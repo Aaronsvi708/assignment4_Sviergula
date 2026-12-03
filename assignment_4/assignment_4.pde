@@ -79,6 +79,8 @@ void BuildingR(){
 }
 
 void keyPressed(){   //this is the command for the player
+
+
   if(key == 'a'){
     left = true;
   }

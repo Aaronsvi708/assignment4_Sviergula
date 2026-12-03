@@ -20,6 +20,8 @@ class Player{
 
   image(player0,playerX,playerY,90,110);
   //image(player1,205,350,150,140);
+  
+  playerX = constrain(playerX,80,280);
     
   }
   
