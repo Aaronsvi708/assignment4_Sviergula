@@ -32,6 +32,12 @@ void draw(){
   
   myZombie.move();
  
+  if(left == true){        //this is the movment of the player left and right
+  playerX = playerX - 1;
+}
+  if(right == true){
+    playerX = playerX + 1;  
+  }
  
 }
 
@@ -72,4 +78,23 @@ void BuildingR(){
   endShape();
 }
 
+void keyPressed(){   //this is the command for the player
+  if(key == 'a'){
+    left = true;
+  }
+  if(key == 'd'){
+    right = true;
+  }
+  
+}
+
+void keyReleased(){
+  if(key == 'a'){
+    left = false;
+  }
+  if(key == 'd'){
+    right = false;
+  }
+  
+}
  

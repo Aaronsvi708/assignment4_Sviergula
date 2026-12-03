@@ -1,3 +1,6 @@
+  boolean left = false;
+  boolean right = false;
+  
   float playerX;
   float playerY;
     
@@ -15,9 +18,12 @@ class Player{
   
   void display(){
 
-  image(player0,200,340,90,110);
+  image(player0,playerX,playerY,90,110);
   //image(player1,205,350,150,140);
     
   }
   
-}
+
+    
+  }
+  
