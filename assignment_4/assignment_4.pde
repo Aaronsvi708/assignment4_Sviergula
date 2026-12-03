@@ -29,6 +29,9 @@ void draw(){
    
   myPlayer.display();
   myZombie.display();
+  
+  myZombie.move();
+ 
  
 }
 
