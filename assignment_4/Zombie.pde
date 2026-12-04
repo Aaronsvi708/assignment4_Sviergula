@@ -1,3 +1,4 @@
+//PImage[] Zombies = new PImage[2]
 PImage Zombie0;
 PImage Zombie1;
 
@@ -10,18 +11,28 @@ class Zombie{
   
   Zombie(){                      //Construcytor with loadimage inside
   
-  location = new PVector(200,-90);
+  //array of the zombie images if
+  // this happens imahe =  deadzombie
+  // this happens alive zombie
+  
+  location = new PVector(200,-90);           
   velocity = new PVector(0,.5);
   acceleration = new PVector(0,0);
   
-  Zombie0 = loadImage("Zombie0.png");
-  Zombie1 = loadImage("Zombie1.png");
+  Zombie0 = loadImage("Zombie0.png");     //loading the Zombie image
+  Zombie1 = loadImage("Zombie1.png");     //loading the zombie image
   
   }
   
-  void display(){
+  void display(){                          
+   // for(int i = 0;                            
+  if(health < 2){
+    image(Zombie1,200,50);
+    println("YOU WIN!!");
+  }else{
     image(Zombie0,location.x,location.y);
-    //image(Zombie1,200,50);
+  }    
+    
     
   }
   
