@@ -114,6 +114,7 @@ void mousePressed(){
   health = health -1;                //makes the health go down by -1
   if(health <= 0){
   myZombie = new Zombie();
+  health = 10;
   }
 }
 
