@@ -1,4 +1,4 @@
-//PImage[] Zombies = new PImage[2]
+
 PImage Zombie0;
 PImage Zombie1;
 
@@ -27,23 +27,22 @@ class Zombie{
   void display(){                          
    // for(int i = 0;                            
   if(health < 2){
-    image(Zombie1,200,50);
-    println("YOU WIN!!");
+    image(Zombie1,location.x,location.y);    //image(Zombie1,200,50); old location                                          
+    println("YOU WIN!!");                    //Winning condition if the health is at zero
   }else{
-    image(Zombie0,location.x,location.y);
+    image(Zombie0,location.x,location.y);    //default zombielook
   }    
-    
-    
+      
   }
   
   void move(){
-    velocity.add(acceleration);
+    velocity.add(acceleration);   
     location.add(velocity);
     
-    if(location.y > 299){
+    if(location.y > 299){              //lose condition for the player zombie at roof
       location = new PVector(200,-90);
+      println("GAME OVER!!");
     }
     
   }
-  
-}
+}  

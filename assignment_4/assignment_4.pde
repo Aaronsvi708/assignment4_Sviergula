@@ -40,13 +40,12 @@ void draw(){  //DRAW STARTING!!!!!!!!!!!!!!!!!!!!!!
     playerX = playerX + 2;  //speed of the player 
   }
   
-
-  if(health <= 0){         //
-    println('0');
+  //if(health <= 0){         //concept of the health bar if health is zero
+    //println('0');          //
     
   }
  
-} //END OF DRAW!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ //END OF DRAW!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 
 void Building(){   //building and details
   fill(150);
