@@ -3,7 +3,7 @@
 Player myPlayer;
 Zombie myZombie;
 
-
+float health = 10;
 void setup(){
   size(400,400);
   
@@ -19,29 +19,29 @@ void draw(){
   BuildingL();
   BuildingR();
   
-  fill(140);
+  fill(140);    //rooftop details
   rect(0,280,400,120);
   
   fill(180); // rooftop ledge
-  rect(0,280,400,10);
+  rect(0,280,400,10);   //rooftop details
   
   imageMode(CENTER);
    
-  myPlayer.display();
+  myPlayer.display();   //calling the functions of charactors
   myZombie.display();
   
   myZombie.move();
  
-  if(left == true){        //this is the movment of the player left and right
-  playerX = playerX - 1;
+  if(left == true){        //this is the movment speed of the player left and right
+  playerX = playerX - 2;  //number is speed
 }
   if(right == true){
-    playerX = playerX + 1;  
+    playerX = playerX + 2;  //speed of the player 
   }
  
 }
 
-void Building(){
+void Building(){   //building and details
   fill(150);
   stroke(5);
   strokeWeight(2);
@@ -61,9 +61,9 @@ void BuildingL(){
   vertex(40,280);
   vertex(140,0);
   vertex(160,0);
-  vertex(60,280);
+  vertex(60,280);     //building and details
   vertex(40,280);
-  endShape();
+  endShape();       
 }
 
 void BuildingR(){
@@ -75,10 +75,10 @@ void BuildingR(){
   vertex(360,280);
   vertex(340,280);
   vertex(240,0);
-  endShape();
+  endShape();       //building and details
 }
 
-void keyPressed(){   //this is the command for the player
+void keyPressed(){   //this is the command for the players movement
 
 
   if(key == 'a'){
@@ -90,13 +90,25 @@ void keyPressed(){   //this is the command for the player
   
 }
 
-void keyReleased(){
+void keyReleased(){  
   if(key == 'a'){
     left = false;
   }
   if(key == 'd'){
-    right = false;
+    right = false;   //this is the end of the players movemnt end of code
   }
   
 }
+
+void mousePressed(){
+  stroke(250,241,58);
+  strokeWeight(5);
+  line(playerX+5,playerY-50,200,0);  //bullet concept on sketch
+  
+  
+ 
+  
+}
+
+
  

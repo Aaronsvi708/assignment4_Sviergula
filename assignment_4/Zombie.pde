@@ -1,6 +1,7 @@
 PImage Zombie0;
 PImage Zombie1;
 
+
 class Zombie{
   
   PVector location;
