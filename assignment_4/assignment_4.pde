@@ -13,7 +13,7 @@ void setup(){
   myPlayer = new Player();
   myZombie = new Zombie();
   
-  clouds[0] = new Cloud();
+  clouds[0] = new Cloud(); //clouds being added
   clouds[1] = new Cloud();
   clouds[2] = new Cloud();
 }
@@ -23,23 +23,23 @@ fill(255);
 ellipse(10,triggerY,20,20);
 triggerY = triggerY +.5;
 if(triggerY > 299){
-  triggerY = 0;            //zombie at rooftop trigger is alos reset
-}                          //also reset mousePressed for winning
+  triggerY = 0;            //zombie at rooftop trigger is also reset
+}                          //also reset in mousePressed for winning
 
   background(98,84,155);
   fill(170);
   stroke(170);
-  strokeWeight(5);      //road on the ground
+  strokeWeight(5);      //road on the ground not really impoerant
   rect(0,0,400,20);
   
   Building();
-  BuildingL();   //calling the building and details
+  BuildingL();   //calling the building and details for scene
   BuildingR();
   
-  fill(140);    //rooftop details
+  fill(140);            //rooftop details
   rect(0,280,400,120);
   
-  fill(180); // rooftop ledge
+  fill(180);              // rooftop ledge
   rect(0,280,400,10);   //rooftop details
   
   imageMode(CENTER);
@@ -49,7 +49,7 @@ if(triggerY > 299){
   myZombie.move();
  
   if(left == true){        //this is the movment speed of the player left and right
-  playerX = playerX - 2;  //number is speed more in keyPressed and released
+  playerX = playerX - 2;  //number is speed more in keyPressed and released area
 }
   if(right == true){
     playerX = playerX + 2;  //speed of the player 
@@ -60,8 +60,8 @@ if(triggerY > 299){
     
 
 
-for(int i = 0; i < clouds.length; i++){
-clouds[i].display();  
+for(int i = 0; i < clouds.length; i++){  //displaying the clouds in random places
+clouds[i].display();                     //to add more to every start up 
 }
 }
  

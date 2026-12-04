@@ -1,6 +1,6 @@
 //thinking concept: if health = o trigger restarts
-PImage Zombie0;
-PImage Zombie1;
+PImage Zombie0;  //alive zombie
+PImage Zombie1;  //defeated zombie
 
 
 class Zombie{
@@ -29,7 +29,7 @@ class Zombie{
    // for(int i = 0;                            
   if(health < 2){
     image(Zombie1,location.x,location.y);    //image(Zombie1,200,50); old location                                          
-    println("YOU WIN!!");                    //Winning condition if the health is at zero
+    println("YOU WIN!!");                   //Winning condition if the health is at 0
   }else{
     image(Zombie0,location.x,location.y);    //default zombielook
   }    
@@ -41,7 +41,7 @@ class Zombie{
     location.add(velocity);
     
     acceleration.limit(.8);            //zombie moves faster up building to player
-    //acceleration = constrain(playerX,80,280);
+    
     
     
     if(location.y > 215){              //lose condition for the player zombie at roof

@@ -1,5 +1,5 @@
 class Cloud{
-  float cloudx;
+  float cloudx;     //placements of the clouds
   float cloudy;
   Cloud(){
     cloudx = random(400);  //random start for the clouds arounf building
