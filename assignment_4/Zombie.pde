@@ -17,7 +17,8 @@ class Zombie{
   
   location = new PVector(200,-90);           
   velocity = new PVector(0,.5);
-  acceleration = new PVector(0,0);
+  acceleration = new PVector(0,0.01);
+  
   
   Zombie0 = loadImage("Zombie0.png");     //loading the Zombie image
   Zombie1 = loadImage("Zombie1.png");     //loading the zombie image
