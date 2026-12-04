@@ -4,6 +4,7 @@ Player myPlayer;
 Zombie myZombie;
 
 int health = 10;
+
 void setup(){
   size(400,400);
   
@@ -39,10 +40,8 @@ void draw(){  //DRAW STARTING!!!!!!!!!!!!!!!!!!!!!!
     playerX = playerX + 2;  //speed of the player 
   }
   
-//  if(mousePressed){
-//    health = health -1;
-//  }
-  if(health <= 0){
+
+  if(health <= 0){         //
     println('0');
     
   }
@@ -112,8 +111,10 @@ void mousePressed(){
   stroke(250,241,58);
   strokeWeight(5);
   line(playerX+5,playerY-50,200,0);  //bullet concept on sketch
-  health = health -1;                //makes the health go down by -1 
-  
+  health = health -1;                //makes the health go down by -1
+  if(health <= 0){
+  myZombie = new Zombie();
+  }
 }
 
 
