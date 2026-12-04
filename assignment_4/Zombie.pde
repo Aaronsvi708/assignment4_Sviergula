@@ -39,7 +39,10 @@ class Zombie{
   void move(){
     velocity.add(acceleration);   
     location.add(velocity);
-    acceleration.limit(1);               //zombie moves faster up building to player
+    
+    acceleration.limit(.8);            //zombie moves faster up building to player
+    //acceleration = constrain(playerX,80,280);
+    
     
     if(location.y > 215){              //lose condition for the player zombie at roof
       location = new PVector(200,-90);
