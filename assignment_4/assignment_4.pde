@@ -3,7 +3,7 @@
 Player myPlayer;
 Zombie myZombie;
 
-float health = 10;
+int health = 10;
 void setup(){
   size(400,400);
   
@@ -12,7 +12,7 @@ void setup(){
   
 }
 
-void draw(){
+void draw(){  //DRAW STARTING!!!!!!!!!!!!!!!!!!!!!!
   background(98,84,155);
   
   Building();
@@ -38,8 +38,16 @@ void draw(){
   if(right == true){
     playerX = playerX + 2;  //speed of the player 
   }
+  
+//  if(mousePressed){
+//    health = health -1;
+//  }
+  if(health <= 0){
+    println('0');
+    
+  }
  
-}
+} //END OF DRAW!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 
 void Building(){   //building and details
   fill(150);
@@ -104,9 +112,7 @@ void mousePressed(){
   stroke(250,241,58);
   strokeWeight(5);
   line(playerX+5,playerY-50,200,0);  //bullet concept on sketch
-  
-  
- 
+  health = health -1;                //makes the health go down by -1 
   
 }
 
