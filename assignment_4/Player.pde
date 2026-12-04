@@ -13,17 +13,19 @@ class Player{
   playerX = 200;
   playerY = 340;
   
-  //for(int i = 0; i < players.length; i++){
-  //players[i] = loadImage("player"+i+"png");
+  //for(int i = 0; i < 2; i++){
   player0 = loadImage("player0.png");
   player1 = loadImage("player1.png");
   }
   
   void display(){
-    
+  if(triggerY > 290){
+  //image(player0,playerX,playerY,90,110);
+  image(player1,playerX,playerY,150,140);
+  }else{
   image(player0,playerX,playerY,90,110);
-  //image(player1,205,350,150,140);
-  
+  }
+    
   playerX = constrain(playerX,80,280);
   
   

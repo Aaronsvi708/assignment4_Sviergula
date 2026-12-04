@@ -3,7 +3,9 @@
 Player myPlayer;
 Zombie myZombie;
 
-int health = 10;
+float health = 10;
+
+float triggerY;
 
 void setup(){
   size(400,400);
@@ -43,7 +45,15 @@ void draw(){  //DRAW STARTING!!!!!!!!!!!!!!!!!!!!!!
   //if(health <= 0){         //concept of the health bar if health is zero
     //println('0');          //
     
-  }
+fill(255);
+ellipse(10,triggerY,20,20);
+triggerY = triggerY +.5;
+if(triggerY > 299){
+  triggerY = 0;            //zombie at rooftop trigger is alos reset
+}                          //also reset mousePressed for winning
+
+
+}
  
  //END OF DRAW!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 
@@ -112,9 +122,10 @@ void mousePressed(){
   line(playerX+5,playerY-50,200,0);  //bullet concept on sketch
   health = health -1;                //makes the health go down by -1
   if(health <= 0){
-  myZombie = new Zombie();
-  health = 10;
-  }
+  myZombie = new Zombie();          //trigger is in line with the zombie
+  health = 10;                      //to make win or lose conditions
+  triggerY = 0;                     //restting trigger when health is zero
+  }                                 //also reset in draw for zombie at rooftop
 }
 
 
