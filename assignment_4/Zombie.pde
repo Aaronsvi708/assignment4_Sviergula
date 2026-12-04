@@ -1,4 +1,4 @@
-//if health = o triggar restarts
+//thinking concept: if health = o trigger restarts
 PImage Zombie0;
 PImage Zombie1;
 
@@ -39,7 +39,7 @@ class Zombie{
     velocity.add(acceleration);   
     location.add(velocity);
     
-    if(location.y > 220){              //lose condition for the player zombie at roof
+    if(location.y > 215){              //lose condition for the player zombie at roof
       location = new PVector(200,-90);
       println("GAME OVER!!");
     }

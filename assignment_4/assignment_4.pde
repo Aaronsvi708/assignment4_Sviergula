@@ -3,9 +3,9 @@
 Player myPlayer;
 Zombie myZombie;
 
-float health = 10;
-
+float health = 10;     //starting health for the zombie
 float triggerY;
+Cloud[] clouds = new Cloud[3];
 
 void setup(){
   size(400,400);
@@ -13,13 +13,27 @@ void setup(){
   myPlayer = new Player();
   myZombie = new Zombie();
   
+  clouds[0] = new Cloud();
+  clouds[1] = new Cloud();
+  clouds[2] = new Cloud();
 }
 
 void draw(){  //DRAW STARTING!!!!!!!!!!!!!!!!!!!!!!
+fill(255);
+ellipse(10,triggerY,20,20);
+triggerY = triggerY +.5;
+if(triggerY > 299){
+  triggerY = 0;            //zombie at rooftop trigger is alos reset
+}                          //also reset mousePressed for winning
+
   background(98,84,155);
+  fill(170);
+  stroke(170);
+  strokeWeight(5);      //road on the ground
+  rect(0,0,400,20);
   
   Building();
-  BuildingL();
+  BuildingL();   //calling the building and details
   BuildingR();
   
   fill(140);    //rooftop details
@@ -30,13 +44,12 @@ void draw(){  //DRAW STARTING!!!!!!!!!!!!!!!!!!!!!!
   
   imageMode(CENTER);
    
-  myPlayer.display();   //calling the functions of charactors
+  myPlayer.display();   //calling the functions of characters
   myZombie.display();
-  
   myZombie.move();
  
   if(left == true){        //this is the movment speed of the player left and right
-  playerX = playerX - 2;  //number is speed
+  playerX = playerX - 2;  //number is speed more in keyPressed and released
 }
   if(right == true){
     playerX = playerX + 2;  //speed of the player 
@@ -45,14 +58,11 @@ void draw(){  //DRAW STARTING!!!!!!!!!!!!!!!!!!!!!!
   //if(health <= 0){         //concept of the health bar if health is zero
     //println('0');          //
     
-fill(255);
-ellipse(10,triggerY,20,20);
-triggerY = triggerY +.5;
-if(triggerY > 299){
-  triggerY = 0;            //zombie at rooftop trigger is alos reset
-}                          //also reset mousePressed for winning
 
 
+for(int i = 0; i < clouds.length; i++){
+clouds[i].display();  
+}
 }
  
  //END OF DRAW!!!!!!!!!!!!!!!!!!!!!!!!!!!!
@@ -95,7 +105,7 @@ void BuildingR(){
 }
 
 void keyPressed(){   //this is the command for the players movement
-
+                     //more on line 51 ish thats the boolean
 
   if(key == 'a'){
     left = true;
@@ -112,7 +122,7 @@ void keyReleased(){
   }
   if(key == 'd'){
     right = false;   //this is the end of the players movemnt end of code
-  }
+  }                  //more on like 51 ish the boolean
   
 }
 
