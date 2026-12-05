@@ -3,6 +3,8 @@
 Player myPlayer;
 Zombie myZombie;
 
+
+
 float health = 10;     //starting health for the zombie
 float triggerY;
 Cloud[] clouds = new Cloud[3];
@@ -10,8 +12,11 @@ Cloud[] clouds = new Cloud[3];
 void setup(){
   size(400,400);
   
+
+  
   myPlayer = new Player();
   myZombie = new Zombie();
+  
   
   clouds[0] = new Cloud(); //clouds being added
   clouds[1] = new Cloud();
@@ -20,11 +25,7 @@ void setup(){
 
 void draw(){  //DRAW STARTING!!!!!!!!!!!!!!!!!!!!!!
 fill(255);
-ellipse(10,triggerY,20,20);
-triggerY = triggerY +.5;
-if(triggerY > 299){
-  triggerY = 0;            //zombie at rooftop trigger is also reset
-}                          //also reset in mousePressed for winning
+                          //also reset in mousePressed for winning
 
   background(98,84,155);
   fill(170);
@@ -63,6 +64,9 @@ if(triggerY > 299){
 for(int i = 0; i < clouds.length; i++){  //displaying the clouds in random places
 clouds[i].display();                     //to add more to every start up 
 }
+
+
+
 }
  
  //END OF DRAW!!!!!!!!!!!!!!!!!!!!!!!!!!!!
@@ -134,8 +138,8 @@ void mousePressed(){
   if(health <= 0){
   myZombie = new Zombie();          //trigger is in line with the zombie
   health = 10;                      //to make win or lose conditions
-  triggerY = 0;                     //restting trigger when health is zero
-  }                                 //also reset in draw for zombie at rooftop
+                      
+}
 }
 
 

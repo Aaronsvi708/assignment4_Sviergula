@@ -5,7 +5,7 @@
   float playerY;
  
   PImage player0;          //the image of the player 0 alive
-  PImage player1;          // 1 defeated player
+  PImage player1;
 
 class Player{
   
@@ -13,8 +13,8 @@ class Player{
   playerX = 200;                  //starting points for the player
   playerY = 340;
   
- 
-  player0 = loadImage("player0.png");   //getting image for player
+  //for(int i = 0; i < 2; i++){
+  player0 = loadImage("player0.png");
   player1 = loadImage("player1.png");
   }
   

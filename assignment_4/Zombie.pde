@@ -16,7 +16,7 @@ class Zombie{
   // this happens alive zombie
   
   location = new PVector(200,-90);           
-  velocity = new PVector(0,.5);
+  velocity = new PVector(0,.1);
   acceleration = new PVector(0,0.01);
   
   
@@ -40,7 +40,7 @@ class Zombie{
     velocity.add(acceleration);   
     location.add(velocity);
     
-    acceleration.limit(.8);            //zombie moves faster up building to player
+    acceleration.limit(.5);            //zombie moves faster up building to player
     
     
     
